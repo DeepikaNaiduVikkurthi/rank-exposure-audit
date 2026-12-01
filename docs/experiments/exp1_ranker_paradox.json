@@ -1,0 +1,47 @@
+{
+  "experiment": "exp1_ranker_paradox",
+  "seed": 42,
+  "num_users": 300,
+  "num_items": 400,
+  "total_interactions": 15000,
+  "top_k": 10,
+  "propensity_clip_tau": 0.1,
+  "biased_vs_baseline_raw_ndcg_lift_pct": 20.56,
+  "biased_vs_baseline_true_ndcg_delta_pct": -15.07,
+  "rankers": {
+    "baseline_cf": {
+      "raw_ndcg_at_k": 0.4456,
+      "ips_ndcg_at_k": 0.2877,
+      "snips_ndcg_at_k": 0.4849,
+      "true_ndcg_at_k": 0.8944,
+      "exposure_gini": 0.7068,
+      "tail_coverage_pct": 35.83,
+      "starved_gem_count": 0,
+      "total_hidden_gems": 80,
+      "ess_pct": 64.69
+    },
+    "popularity_biased_candidate": {
+      "raw_ndcg_at_k": 0.5372,
+      "ips_ndcg_at_k": 0.3554,
+      "snips_ndcg_at_k": 0.4832,
+      "true_ndcg_at_k": 0.7596,
+      "exposure_gini": 0.9315,
+      "tail_coverage_pct": 0.0,
+      "starved_gem_count": 80,
+      "total_hidden_gems": 80,
+      "ess_pct": 64.69
+    },
+    "ips_debiased_reranker": {
+      "raw_ndcg_at_k": 0.1639,
+      "ips_ndcg_at_k": 0.1052,
+      "snips_ndcg_at_k": 0.4127,
+      "true_ndcg_at_k": 0.977,
+      "exposure_gini": 0.6856,
+      "tail_coverage_pct": 46.25,
+      "starved_gem_count": 0,
+      "total_hidden_gems": 80,
+      "ess_pct": 64.69
+    }
+  },
+  "ips_support_paradox_gap": 0.8718
+}

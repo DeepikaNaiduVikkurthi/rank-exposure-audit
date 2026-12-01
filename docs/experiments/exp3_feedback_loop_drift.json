@@ -1,0 +1,44 @@
+{
+  "experiment": "exp3_feedback_loop_drift",
+  "seed": 42,
+  "retraining_rounds": 5,
+  "rounds": [
+    {
+      "round": 0,
+      "naive_gini": 0.8737,
+      "naive_tail_coverage_pct": 0.0,
+      "ips_gini": 0.769,
+      "ips_tail_coverage_pct": 57.5
+    },
+    {
+      "round": 1,
+      "naive_gini": 0.896,
+      "naive_tail_coverage_pct": 0.0,
+      "ips_gini": 0.8085,
+      "ips_tail_coverage_pct": 49.17
+    },
+    {
+      "round": 2,
+      "naive_gini": 0.9175,
+      "naive_tail_coverage_pct": 0.0,
+      "ips_gini": 0.8244,
+      "ips_tail_coverage_pct": 39.17
+    },
+    {
+      "round": 3,
+      "naive_gini": 0.9217,
+      "naive_tail_coverage_pct": 0.0,
+      "ips_gini": 0.8273,
+      "ips_tail_coverage_pct": 38.75
+    },
+    {
+      "round": 4,
+      "naive_gini": 0.9231,
+      "naive_tail_coverage_pct": 0.0,
+      "ips_gini": 0.8314,
+      "ips_tail_coverage_pct": 37.08
+    }
+  ],
+  "naive_gini_delta": 0.0494,
+  "final_tail_coverage_gap_pp": 37.08
+}
