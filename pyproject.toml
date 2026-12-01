@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rank-exposure-audit"
+version = "1.0.0"
+description = "Position-debiased IPS-NDCG, Exposure Gini, and long-tail starvation audit for recommendation rankers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "Deepika Naidu Vikkurthi", email = "deepika.naiduv@mycvcareer.com"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pyyaml>=6.0"]
+bert = ["transformers>=4.40.0", "torch>=2.2.0"]
+st = ["sentence-transformers>=3.0.0"]
+viz = ["matplotlib>=3.8.0", "pillow>=10.0.0"]
+
+[project.scripts]
+rank-exposure-audit = "rank_exposure_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
