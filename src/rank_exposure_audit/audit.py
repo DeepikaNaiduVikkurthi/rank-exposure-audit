@@ -151,7 +151,8 @@ def simulate_feedback_loop(
                 aff = dot(user.embedding, it.embedding)
                 n_ctr = naive_clicks[it.index] / naive_imps[it.index]
                 i_rel = ips_num[it.index] / ips_den[it.index]
-                naive_scored.append((0.45 * aff + 2.60 * n_ctr + 0.80 * it.base_popularity, it.index))
+                n_sc = 0.45 * aff + 2.60 * n_ctr + 0.80 * it.base_popularity
+                naive_scored.append((n_sc, it.index))
                 ips_scored.append((1.25 * aff + 1.90 * i_rel + 0.90 * it.true_quality, it.index))
 
             naive_scored.sort(key=lambda pair: (-pair[0], pair[1]))
