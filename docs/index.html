@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rank-exposure-audit Interactive Explorer</title>
+  <style>
+    :root {
+      --bg: #0b1220; --card: #132238; --text: #f1f5f9;
+      --muted: #94a3b8; --accent: #38bdf8; --danger: #f87171; --ok: #34d399;
+      --border: #243b55;
+    }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { margin: 0 0 8px; font-size: 2rem; color: var(--accent); }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .k { font-size: 0.85rem; color: var(--muted); }
+    .v { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+    .v.bad { color: var(--danger); }
+    .v.good { color: var(--ok); }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    button {
+      background: #1e293b; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    button.active { background: var(--accent); color: #0b1220; border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>rank-exposure-audit</h1>
+    <p class="sub">Zero-CDN interactive explorer backed directly by committed experiment receipts.</p>
+    <div class="grid" id="kpis"></div>
+    <div class="tabs">
+      <button class="active" onclick="showTab('paradox', this)">1. Raw vs True NDCG Paradox</button>
+      <button onclick="showTab('clipping', this)">2. IPS Clipping &amp; Kish ESS</button>
+      <button onclick="showTab('feedback', this)">3. 5-Round Feedback Loop</button>
+    </div>
+    <div class="card" id="panel"></div>
+  </div>
+  <script>
+    const DATA = {"metrics": {"tests_total": 73, "coverage_line_pct": 99.45, "num_users": 300, "num_items": 400, "total_interactions": 15000, "biased_raw_lift_pct": 20.56, "biased_true_delta_pct": -15.07, "baseline_raw_ndcg": 0.4456, "biased_raw_ndcg": 0.5372, "baseline_true_ndcg": 0.8944, "biased_true_ndcg": 0.7596, "ips_true_ndcg": 0.977, "ips_offline_ips_ndcg": 0.1052, "ips_support_gap": 0.8718, "baseline_gini": 0.7068, "biased_gini": 0.9315, "ips_gini": 0.6856, "baseline_tail_cov_pct": 35.83, "ips_tail_cov_pct": 46.25, "biased_starved_gems": 80, "total_hidden_gems": 80, "ess_tau_002_pct": 36.2, "ess_tau_010_pct": 64.69, "ess_tau_050_pct": 93.48, "round4_naive_gini": 0.9231, "round4_ips_gini": 0.8314, "round4_tail_cov_gap_pp": 37.08}, "exp1": {"experiment": "exp1_ranker_paradox", "seed": 42, "num_users": 300, "num_items": 400, "total_interactions": 15000, "top_k": 10, "propensity_clip_tau": 0.1, "biased_vs_baseline_raw_ndcg_lift_pct": 20.56, "biased_vs_baseline_true_ndcg_delta_pct": -15.07, "rankers": {"baseline_cf": {"raw_ndcg_at_k": 0.4456, "ips_ndcg_at_k": 0.2877, "snips_ndcg_at_k": 0.4849, "true_ndcg_at_k": 0.8944, "exposure_gini": 0.7068, "tail_coverage_pct": 35.83, "starved_gem_count": 0, "total_hidden_gems": 80, "ess_pct": 64.69}, "popularity_biased_candidate": {"raw_ndcg_at_k": 0.5372, "ips_ndcg_at_k": 0.3554, "snips_ndcg_at_k": 0.4832, "true_ndcg_at_k": 0.7596, "exposure_gini": 0.9315, "tail_coverage_pct": 0.0, "starved_gem_count": 80, "total_hidden_gems": 80, "ess_pct": 64.69}, "ips_debiased_reranker": {"raw_ndcg_at_k": 0.1639, "ips_ndcg_at_k": 0.1052, "snips_ndcg_at_k": 0.4127, "true_ndcg_at_k": 0.977, "exposure_gini": 0.6856, "tail_coverage_pct": 46.25, "starved_gem_count": 0, "total_hidden_gems": 80, "ess_pct": 64.69}}, "ips_support_paradox_gap": 0.8718}, "exp2": {"experiment": "exp2_clipping_bias_variance", "seed": 42, "sweep": [{"clip_tau": 0.02, "max_ips_weight": 50.0, "ess_pct": 36.2, "baseline_ips_ndcg": 0.2559, "biased_ips_ndcg": 0.3149, "ips_reranker_true_ndcg": 0.9784, "ips_reranker_gini": 0.6905, "ips_reranker_tail_cov_pct": 46.25}, {"clip_tau": 0.05, "max_ips_weight": 20.0, "ess_pct": 50.9, "baseline_ips_ndcg": 0.267, "biased_ips_ndcg": 0.3297, "ips_reranker_true_ndcg": 0.9777, "ips_reranker_gini": 0.6859, "ips_reranker_tail_cov_pct": 46.25}, {"clip_tau": 0.1, "max_ips_weight": 10.0, "ess_pct": 64.69, "baseline_ips_ndcg": 0.2877, "biased_ips_ndcg": 0.3554, "ips_reranker_true_ndcg": 0.977, "ips_reranker_gini": 0.6856, "ips_reranker_tail_cov_pct": 46.25}, {"clip_tau": 0.2, "max_ips_weight": 5.0, "ess_pct": 78.29, "baseline_ips_ndcg": 0.3218, "biased_ips_ndcg": 0.3979, "ips_reranker_true_ndcg": 0.9768, "ips_reranker_gini": 0.683, "ips_reranker_tail_cov_pct": 46.67}, {"clip_tau": 0.35, "max_ips_weight": 2.86, "ess_pct": 88.32, "baseline_ips_ndcg": 0.3584, "biased_ips_ndcg": 0.4416, "ips_reranker_true_ndcg": 0.9764, "ips_reranker_gini": 0.6839, "ips_reranker_tail_cov_pct": 47.08}, {"clip_tau": 0.5, "max_ips_weight": 2.0, "ess_pct": 93.48, "baseline_ips_ndcg": 0.3855, "biased_ips_ndcg": 0.4719, "ips_reranker_true_ndcg": 0.9768, "ips_reranker_gini": 0.6861, "ips_reranker_tail_cov_pct": 47.5}]}, "exp3": {"experiment": "exp3_feedback_loop_drift", "seed": 42, "retraining_rounds": 5, "rounds": [{"round": 0, "naive_gini": 0.8737, "naive_tail_coverage_pct": 0.0, "ips_gini": 0.769, "ips_tail_coverage_pct": 57.5}, {"round": 1, "naive_gini": 0.896, "naive_tail_coverage_pct": 0.0, "ips_gini": 0.8085, "ips_tail_coverage_pct": 49.17}, {"round": 2, "naive_gini": 0.9175, "naive_tail_coverage_pct": 0.0, "ips_gini": 0.8244, "ips_tail_coverage_pct": 39.17}, {"round": 3, "naive_gini": 0.9217, "naive_tail_coverage_pct": 0.0, "ips_gini": 0.8273, "ips_tail_coverage_pct": 38.75}, {"round": 4, "naive_gini": 0.9231, "naive_tail_coverage_pct": 0.0, "ips_gini": 0.8314, "ips_tail_coverage_pct": 37.08}], "naive_gini_delta": 0.0494, "final_tail_coverage_gap_pp": 37.08}};
+    const m = DATA.metrics;
+    document.getElementById("kpis").innerHTML = [
+      ["Biased Raw NDCG Lift", "+" + m.biased_raw_lift_pct + "%", "bad"],
+      ["Biased True NDCG Delta", m.biased_true_delta_pct + "%", "bad"],
+      ["Starved Hidden Gems", m.biased_starved_gems + " / " + m.total_hidden_gems, "bad"],
+      ["IPS Support Gap", m.ips_support_gap, "bad"],
+      ["Verified Suite", m.tests_total + " tests | " + m.coverage_line_pct + "%", "good"]
+    ].map(([k, v, cls]) => `<div class="card"><div class="k">${k}</div><div class="v ${cls}">${v}</div></div>`).join("");
+
+    function showTab(name, btn) {
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const el = document.getElementById("panel");
+      if (name === "paradox") {
+        const rows = Object.entries(DATA.exp1.rankers).map(([k, r]) =>
+          `<tr><td>${k}</td><td>${r.raw_ndcg_at_k}</td><td>${r.ips_ndcg_at_k}</td><td>${r.true_ndcg_at_k}</td><td>${r.exposure_gini}</td><td>${r.tail_coverage_pct}%</td><td>${r.starved_gem_count}/${r.total_hidden_gems}</td></tr>`
+        ).join("");
+        el.innerHTML = `<h2>Paired Ranker Audit (400 Items, 300 Users, 15,000 Logged Interactions)</h2><table><thead><tr><th>Ranker</th><th>Raw NDCG</th><th>IPS NDCG</th><th>True NDCG</th><th>Gini</th><th>Tail Cov</th><th>Starved Gems</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } else if (name === "clipping") {
+        const rows = DATA.exp2.sweep.map(r =>
+          `<tr><td>${r.clip_tau}</td><td>${r.max_ips_weight}x</td><td>${r.ess_pct}%</td><td>${r.baseline_ips_ndcg}</td><td>${r.biased_ips_ndcg}</td><td>${r.ips_reranker_true_ndcg}</td><td>${r.ips_reranker_gini}</td></tr>`
+        ).join("");
+        el.innerHTML = `<h2>Propensity Clipping Sweep (Kish ESS vs Estimator Shift)</h2><table><thead><tr><th>tau</th><th>Max Weight</th><th>Kish ESS</th><th>Baseline IPS</th><th>Biased IPS</th><th>Reranker True NDCG</th><th>Reranker Gini</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } else {
+        const rows = DATA.exp3.rounds.map(r =>
+          `<tr><td>Round ${r.round}</td><td>${r.naive_gini}</td><td>${r.naive_tail_coverage_pct}%</td><td>${r.ips_gini}</td><td>${r.ips_tail_coverage_pct}%</td></tr>`
+        ).join("");
+        el.innerHTML = `<h2>5-Round Retraining Feedback-Loop Drift</h2><table><thead><tr><th>Round</th><th>Naive Gini</th><th>Naive Tail Cov</th><th>IPS Gini</th><th>IPS Tail Cov</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+    }
+    showTab("paradox");
+  </script>
+</body>
+</html>

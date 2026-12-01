@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="rank-exposure-audit banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#132238"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="280" rx="18" fill="url(#bg)"/>
+  <rect x="20" y="20" width="1160" height="240" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <text x="64" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="700" fill="url(#titleGrad)">rank-exposure-audit</text>
+  <text x="64" y="142" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#E2E8F0">Position-Debiased IPS-NDCG &amp; Long-Tail Exposure Audit for Recommendation Rankers</text>
+  <text x="64" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#94A3B8">Exposing when a higher offline NDCG@10 model quietly degrades true relevance and starves hidden gems.</text>
+  <g transform="translate(64, 206)">
+    <rect x="0" y="0" width="290" height="36" rx="8" fill="#1E293B" stroke="#F87171" stroke-width="1"/>
+    <text x="145" y="23" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#FCA5A5">Raw NDCG +20.56% | True -15.07%</text>
+    <rect x="306" y="0" width="250" height="36" rx="8" fill="#1E293B" stroke="#FB923C" stroke-width="1"/>
+    <text x="431" y="23" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#FDBA74">Starved Gems: 80/80 (Gini 0.9315)</text>
+    <rect x="572" y="0" width="220" height="36" rx="8" fill="#1E293B" stroke="#34D399" stroke-width="1"/>
+    <text x="682" y="23" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#6EE7B7">73 Tests | 99.45% Cov</text>
+  </g>
+</svg>

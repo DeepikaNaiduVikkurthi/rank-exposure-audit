@@ -1,0 +1,17 @@
+{
+  "note": "Captured from real command stdout; replay paced by measured execution.",
+  "segments": [
+    {
+      "label": "Paired ranker paradox and exposure audit",
+      "command": "python3 -m rank_exposure_audit.cli audit --compare",
+      "exit_code": 0,
+      "wall_seconds": 0.74
+    },
+    {
+      "label": "Verify machine-checked receipts directly against README.md",
+      "command": "python3 tools/check_numbers.py",
+      "exit_code": 0,
+      "wall_seconds": 0.026
+    }
+  ]
+}
