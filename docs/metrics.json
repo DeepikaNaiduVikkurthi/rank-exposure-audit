@@ -1,0 +1,123 @@
+{
+  "metrics": {
+    "tests_total": 73,
+    "coverage_line_pct": 99.45,
+    "num_users": 300,
+    "num_items": 400,
+    "total_interactions": 15000,
+    "biased_raw_lift_pct": 20.56,
+    "biased_true_delta_pct": -15.07,
+    "baseline_raw_ndcg": 0.4456,
+    "biased_raw_ndcg": 0.5372,
+    "baseline_true_ndcg": 0.8944,
+    "biased_true_ndcg": 0.7596,
+    "ips_true_ndcg": 0.977,
+    "ips_offline_ips_ndcg": 0.1052,
+    "ips_support_gap": 0.8718,
+    "baseline_gini": 0.7068,
+    "biased_gini": 0.9315,
+    "ips_gini": 0.6856,
+    "baseline_tail_cov_pct": 35.83,
+    "ips_tail_cov_pct": 46.25,
+    "biased_starved_gems": 80,
+    "total_hidden_gems": 80,
+    "ess_tau_002_pct": 36.2,
+    "ess_tau_010_pct": 64.69,
+    "ess_tau_050_pct": 93.48,
+    "round4_naive_gini": 0.9231,
+    "round4_ips_gini": 0.8314,
+    "round4_tail_cov_gap_pp": 37.08
+  },
+  "anchors": {
+    "tests_total": [
+      "{} tests"
+    ],
+    "coverage_line_pct": [
+      "{}% line coverage"
+    ],
+    "num_users": [
+      "{} users"
+    ],
+    "num_items": [
+      "{} catalog items",
+      "{} items"
+    ],
+    "total_interactions": [
+      "{} logged interactions"
+    ],
+    "biased_raw_lift_pct": [
+      "+{}% raw NDCG@10"
+    ],
+    "biased_true_delta_pct": [
+      "{}% true NDCG@10"
+    ],
+    "baseline_raw_ndcg": [
+      "baseline raw NDCG@10 of {}"
+    ],
+    "biased_raw_ndcg": [
+      "biased raw NDCG@10 of {}"
+    ],
+    "baseline_true_ndcg": [
+      "baseline True-NDCG@10 of {}"
+    ],
+    "biased_true_ndcg": [
+      "biased True-NDCG@10 of {}"
+    ],
+    "ips_true_ndcg": [
+      "{} True-NDCG@10"
+    ],
+    "ips_offline_ips_ndcg": [
+      "offline IPS-NDCG@10 of {}"
+    ],
+    "ips_support_gap": [
+      "support gap of {}"
+    ],
+    "baseline_gini": [
+      "baseline Gini of {}"
+    ],
+    "biased_gini": [
+      "Gini of {}"
+    ],
+    "ips_gini": [
+      "IPS Gini of {}"
+    ],
+    "baseline_tail_cov_pct": [
+      "{}% baseline tail coverage"
+    ],
+    "ips_tail_cov_pct": [
+      "{}% tail coverage"
+    ],
+    "biased_starved_gems": [
+      "starves all {}/80 hidden gems"
+    ],
+    "total_hidden_gems": [
+      "{} hidden gems"
+    ],
+    "ess_tau_002_pct": [
+      "{}% ESS at tau=0.02"
+    ],
+    "ess_tau_010_pct": [
+      "{}% ESS at tau=0.10"
+    ],
+    "ess_tau_050_pct": [
+      "{}% ESS at tau=0.50"
+    ],
+    "round4_naive_gini": [
+      "naive Gini reaches {}"
+    ],
+    "round4_ips_gini": [
+      "IPS Gini stays at {}"
+    ],
+    "round4_tail_cov_gap_pp": [
+      "{} pp tail-coverage advantage"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/adr/ADR-001-ips-and-exposure-gini-over-raw-ndcg.md",
+    "docs/adr/ADR-002-propensity-clipping-and-ess-tradeoff.md",
+    "docs/adr/ADR-003-offline-examination-model-boundary.md"
+  ],
+  "note": "Every value is produced by running the test suite and deterministic experiments."
+}
