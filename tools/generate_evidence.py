@@ -172,7 +172,9 @@ def write_social_preview(metrics: dict) -> None:
     )
 
     c1 = f"+{metrics['biased_raw_lift_pct']}% vs {metrics['biased_true_delta_pct']}%"
-    sg, tg, bg = metrics["biased_starved_gems"], metrics["total_hidden_gems"], metrics["biased_gini"]
+    sg = metrics["biased_starved_gems"]
+    tg = metrics["total_hidden_gems"]
+    bg = metrics["biased_gini"]
     c2 = f"{sg}/{tg} (Gini {bg})"
     c3 = f"{metrics['ips_support_gap']} (ESS {metrics['ess_tau_010_pct']}%)"
     c4 = f"{metrics['tests_total']} Tests | {metrics['coverage_line_pct']}%"
